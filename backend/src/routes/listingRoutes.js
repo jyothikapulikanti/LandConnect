@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { authenticate, allowRoles } from "../middleware/auth.js";
+import { createListing, deleteListing, getListing, listListings, myListings, updateListing } from "../controllers/listingController.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+const router = Router();
+router.get("/", asyncHandler(listListings));
+router.get("/mine", authenticate, allowRoles("SELLER", "BROKER"), asyncHandler(myListings));
+router.get("/:id", asyncHandler(getListing));
+router.post("/", authenticate, allowRoles("SELLER", "BROKER"), asyncHandler(createListing));
+router.patch("/:id", authenticate, allowRoles("SELLER", "BROKER"), asyncHandler(updateListing));
+router.delete("/:id", authenticate, allowRoles("SELLER", "BROKER"), asyncHandler(deleteListing));
+export default router;

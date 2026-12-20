@@ -1,0 +1,10 @@
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY src ./src
+RUN mkdir -p /var/data/uploads
+ENV UPLOAD_DIR=/var/data/uploads
+EXPOSE 4000
+CMD ["npm", "start"]

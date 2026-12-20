@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/auth.js";
+import { listCalls, createCall, updateCallStatus } from "../controllers/callController.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+const router = Router();
+router.use(authenticate);
+router.get("/", asyncHandler(listCalls));
+router.post("/", asyncHandler(createCall));
+router.patch("/:id/status", asyncHandler(updateCallStatus));
+export default router;

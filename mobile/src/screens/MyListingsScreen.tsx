@@ -1,0 +1,15 @@
+import React, { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { api } from "../api";
+import ScreenHeader from "../components/ScreenHeader";
+import { theme } from "../theme";
+export default function MyListingsScreen({navigation}:any) {
+ const [items,setItems]=useState<any[]>([]);const [loading,setLoading]=useState(true);
+ const load=useCallback(async()=>{try{const {data}=await api.get("/listings/mine");setItems(data.listings||[]);}catch(e:any){Alert.alert("Unable to load listings",e?.response?.data?.message||"Try again.");}finally{setLoading(false);}},[]);
+ useEffect(()=>{const u=navigation.addListener("focus",load);return u;},[navigation,load]);
+ const remove=(id:string)=>Alert.alert("Delete listing","This action cannot be undone.",[{text:"Cancel",style:"cancel"},{text:"Delete",style:"destructive",onPress:async()=>{try{await api.delete(`/listings/${id}`);setItems(prev=>prev.filter(x=>x._id!==id));}catch(e:any){Alert.alert("Delete failed",e?.response?.data?.message||"Try again.");}}}]);
+ return <View style={s.root}><ScreenHeader title="My listings" subtitle="Manage your properties" action="＋" onAction={()=>navigation.navigate("CreateListing")}/>
+ {loading?<ActivityIndicator style={{marginTop:40}} color={theme.colors.green}/>:<FlatList data={items} keyExtractor={x=>x._id} contentContainerStyle={{padding:14}} renderItem={({item})=><View style={s.card}><View style={s.row}>{item.images?.[0]?<Image source={{uri:item.images[0]}} style={s.image}/>:<View style={s.image}><Text>🌿</Text></View>}<View style={{flex:1}}><Text style={s.title}>{item.title}</Text><Text style={s.price}>₹{Number(item.price).toLocaleString("en-IN")}</Text><Text style={s.sub}>{item.location.city} · {item.status}</Text></View></View><View style={s.actions}><Pressable onPress={()=>navigation.navigate("CreateListing",{listing:item})}><Text style={s.edit}>Edit</Text></Pressable><Pressable onPress={()=>remove(item._id)}><Text style={s.delete}>Delete</Text></Pressable></View></View>} ListEmptyComponent={<Text style={s.empty}>You haven't published any listings yet.</Text>}/>}
+ </View>;
+}
+const s=StyleSheet.create({root:{flex:1,backgroundColor:theme.colors.canvas},card:{backgroundColor:"#fff",padding:12,borderRadius:14,marginBottom:12,borderWidth:1,borderColor:theme.colors.border},row:{flexDirection:"row",gap:12,alignItems:"center"},image:{width:78,height:68,borderRadius:10,backgroundColor:"#E5F0E9",alignItems:"center",justifyContent:"center"},title:{fontWeight:"800",color:theme.colors.text},price:{fontWeight:"800",color:theme.colors.green,marginTop:4},sub:{fontSize:11,color:theme.colors.muted,marginTop:4},actions:{flexDirection:"row",justifyContent:"flex-end",gap:22,marginTop:12,paddingTop:10,borderTopWidth:1,borderColor:theme.colors.border},edit:{fontWeight:"800",color:theme.colors.green},delete:{fontWeight:"800",color:theme.colors.danger},empty:{padding:30,textAlign:"center",color:theme.colors.muted}});

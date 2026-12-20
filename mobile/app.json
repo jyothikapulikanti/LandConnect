@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "LandConnect",
+    "slug": "landconnect",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#075E54"
+    },
+    "android": {
+      "package": "com.landconnect.mobile",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.landconnect.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "LandConnect uses your camera for video calls and property photos.",
+        "NSMicrophoneUsageDescription": "LandConnect uses your microphone for in-app calls.",
+        "NSLocationWhenInUseUsageDescription": "LandConnect uses your location to show nearby land listings."
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-image-picker",
+      "expo-location",
+      "@config-plugins/react-native-webrtc"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "13d80569-4984-45e7-8b16-379b47438ba0"
+      }
+    }
+  }
+}

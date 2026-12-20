@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: landconnect-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./
+    healthCheckPath: /api/health
+    plan: starter
+    disk:
+      name: landconnect-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CLIENT_ORIGIN
+        value: "*"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

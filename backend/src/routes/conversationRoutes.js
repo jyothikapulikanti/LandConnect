@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/auth.js";
+import { createConversation, listConversations, listMessages, sendMessage } from "../controllers/conversationController.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+const router = Router();
+router.use(authenticate);
+router.get("/", asyncHandler(listConversations));
+router.post("/", asyncHandler(createConversation));
+router.get("/:id/messages", asyncHandler(listMessages));
+router.post("/:id/messages", asyncHandler(sendMessage));
+export default router;
